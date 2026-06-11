@@ -1,0 +1,494 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Comptoir — Aide-décision achat-revente · HDV Mikhal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15120d;
+    --ink-2:#1d1812;
+    --panel:#221c14;
+    --panel-2:#2a2318;
+    --line:#352c1f;
+    --line-soft:#2c241a;
+    --parch:#ede3d0;
+    --parch-dim:#b7ab93;
+    --mute:#8b7f68;
+    --gold:#f0c24b;
+    --gold-deep:#caa033;
+    --emerald:#4fc18b;
+    --emerald-deep:#2f7d59;
+    --rust:#d3614c;
+    --rust-deep:#8f3a2c;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 85% -10%, #251d12 0%, transparent 55%),
+      radial-gradient(100% 70% at 0% 110%, #1b1610 0%, transparent 50%),
+      var(--ink);
+    color:var(--parch);
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:26px 18px 60px;
+  }
+  .wrap{max-width:1060px;margin:0 auto}
+
+  /* masthead */
+  .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .seal{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 32% 28%, #f6d069, var(--gold-deep) 70%);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25), 0 0 0 4px rgba(240,194,75,.12);
+    display:grid;place-items:center;color:#3a2c0c;font-family:"Fraunces",serif;font-weight:700;font-size:22px;
+  }
+  h1{font-family:"Fraunces",serif;font-weight:600;font-size:30px;line-height:1;margin:0;letter-spacing:.2px}
+  .sub{color:var(--mute);font-size:12.5px;margin-top:5px;letter-spacing:.3px}
+  .sub b{color:var(--gold);font-weight:600}
+  .gear{
+    background:var(--panel);border:1px solid var(--line);color:var(--parch-dim);
+    border-radius:10px;padding:9px 13px;font-size:13px;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:7px;transition:.15s;
+  }
+  .gear:hover{border-color:var(--gold-deep);color:var(--parch)}
+
+  /* grid */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media(max-width:840px){.cols{grid-template-columns:1fr}}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--ink-2));
+    border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);
+  }
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin:0 0 14px}
+  .eyebrow .n{color:var(--mute);margin-right:8px;font-family:"JetBrains Mono",monospace}
+
+  label.f{display:block;margin-bottom:13px}
+  label.f .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--parch-dim);margin-bottom:5px}
+  label.f .hint{color:var(--mute);font-size:11px}
+  input[type=text],input[type=number]{
+    width:100%;background:var(--ink);border:1px solid var(--line);color:var(--parch);
+    border-radius:9px;padding:10px 12px;font-family:"JetBrains Mono",monospace;font-size:15px;
+    transition:.15s;
+  }
+  input[type=text]{font-family:"Inter",sans-serif}
+  input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,194,75,.14)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* velocity segmented */
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg button{
+    background:var(--ink);border:1px solid var(--line);color:var(--parch-dim);
+    border-radius:8px;padding:9px 4px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:.13s;line-height:1.2;
+  }
+  .seg button small{display:block;color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:10px;margin-top:2px}
+  .seg button.on{border-color:var(--gold);background:rgba(240,194,75,.1);color:var(--parch)}
+  .seg button:hover{border-color:var(--gold-deep)}
+
+  /* exit mode toggle */
+  .modeseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:15px}
+  .modeseg button{background:var(--ink);border:1px solid var(--line);color:var(--parch-dim);border-radius:9px;padding:10px;font-size:13px;font-family:inherit;cursor:pointer;transition:.13s}
+  .modeseg button.on{border-color:var(--gold);background:rgba(240,194,75,.1);color:var(--gold);font-weight:600}
+  .modeseg button:hover{border-color:var(--gold-deep)}
+  .brisnote{display:none;border:1px solid var(--line);border-left:3px solid var(--gold-deep);background:rgba(240,194,75,.05);border-radius:9px;padding:11px 13px;margin-bottom:14px;font-size:12px;color:var(--parch-dim);line-height:1.55}
+  .brisnote.open{display:block}
+  .brisnote a{color:var(--gold);font-weight:600;text-decoration:none}
+  .brisnote a:hover{text-decoration:underline}
+
+  /* lot helper */
+  .lot-toggle{background:none;border:none;color:var(--gold-deep);font-family:inherit;font-size:12px;cursor:pointer;padding:0;margin:2px 0 14px;display:inline-flex;align-items:center;gap:6px}
+  .lot-toggle:hover{color:var(--gold)}
+  .lot{border:1px dashed var(--line);border-radius:10px;padding:13px;margin-bottom:14px;display:none}
+  .lot.open{display:block}
+  .lot .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+  .lot .mini{font-size:11px;color:var(--parch-dim);margin-bottom:4px}
+  .lot-out{font-size:12px;color:var(--mute);min-height:18px}
+  .lot-out b{color:var(--emerald);font-family:"JetBrains Mono",monospace}
+  .lot-out .sell{color:var(--gold)}
+
+  /* verdict */
+  .verdict{margin-top:6px;border-top:1px solid var(--line-soft);padding-top:18px}
+  .stamp{display:flex;align-items:center;gap:16px}
+  .stamp .badge{
+    flex:none;border-radius:12px;padding:13px 16px;text-align:center;min-width:128px;
+    border:1.5px solid var(--line);font-family:"Fraunces",serif;
+  }
+  .stamp .badge .v{font-size:21px;font-weight:700;letter-spacing:.5px;line-height:1}
+  .stamp .badge .why{font-family:"Inter";font-weight:500;font-size:11px;margin-top:5px;line-height:1.25}
+  .badge.foncer{border-color:var(--emerald-deep);background:rgba(79,193,139,.12);color:var(--emerald)}
+  .badge.correct{border-color:var(--gold-deep);background:rgba(240,194,75,.1);color:var(--gold)}
+  .badge.eviter{border-color:var(--rust-deep);background:rgba(211,97,76,.12);color:var(--rust)}
+  .badge.idle{color:var(--mute);border-style:dashed}
+  .badge.idle .v{font-size:14px;font-family:"Inter";font-weight:500}
+
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;flex:1;min-width:0}
+  .kpi .k{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+  .kpi .val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;color:var(--parch);white-space:nowrap}
+  .kpi .val.pos{color:var(--emerald)} .kpi .val.neg{color:var(--rust)}
+  .kpi .val small{font-size:11px;color:var(--mute);font-weight:500}
+
+  .add{
+    width:100%;margin-top:16px;background:linear-gradient(180deg,var(--gold),var(--gold-deep));
+    color:#2c2008;border:none;border-radius:10px;padding:12px;font-family:"Fraunces",serif;font-weight:600;
+    font-size:15px;cursor:pointer;transition:.15s;
+  }
+  .add:hover{filter:brightness(1.06)} .add:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+  /* capital + carnet */
+  .cap-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .cap-in{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .cap-in input{max-width:190px}
+  .cap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+  .cap-grid .b{background:var(--ink);border:1px solid var(--line-soft);border-radius:10px;padding:11px 6px}
+  .cap-grid .b .k{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+  .cap-grid .b .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;margin-top:3px}
+  .cap-grid .b .v.gold{color:var(--gold)} .cap-grid .b .v.em{color:var(--emerald)}
+
+  .empty{color:var(--mute);font-size:13px;text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:10px;line-height:1.6}
+  ul.carnet{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;align-items:center;gap:11px;background:var(--ink);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;border-left-width:3px}
+  .item.foncer{border-left-color:var(--emerald)} .item.correct{border-left-color:var(--gold)} .item.eviter{border-left-color:var(--rust);opacity:.62}
+  .item.budget-out{opacity:.4}
+  .item .name{flex:1;min-width:0}
+  .item .name .t{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .name .d{font-size:11px;color:var(--mute);font-family:"JetBrains Mono",monospace;margin-top:2px}
+  .item .fig{text-align:right;font-family:"JetBrains Mono",monospace;flex:none}
+  .item .fig .m{font-weight:700;font-size:14px}
+  .item .fig .m.pos{color:var(--emerald)} .item .fig .m.neg{color:var(--rust)}
+  .item .fig .r{font-size:10.5px;color:var(--mute)}
+  .item .picked{font-size:9px;color:var(--emerald);letter-spacing:.05em;margin-top:2px}
+  .item .x{flex:none;background:none;border:none;color:var(--mute);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px;border-radius:6px}
+  .item .x:hover{color:var(--rust);background:rgba(211,97,76,.1)}
+  .clear{background:none;border:none;color:var(--mute);font-size:11.5px;cursor:pointer;font-family:inherit}
+  .clear:hover{color:var(--rust)}
+
+  /* settings modal */
+  .scrim{position:fixed;inset:0;background:rgba(8,6,3,.66);display:none;place-items:center;padding:18px;z-index:9}
+  .scrim.open{display:grid}
+  .modal{background:linear-gradient(180deg,var(--panel-2),var(--ink-2));border:1px solid var(--line);border-radius:16px;padding:22px;max-width:380px;width:100%;box-shadow:var(--shadow)}
+  .modal h2{font-family:"Fraunces",serif;font-weight:600;font-size:19px;margin:0 0 4px}
+  .modal p.note{color:var(--mute);font-size:11.5px;margin:0 0 16px;line-height:1.5}
+  .modal .done{width:100%;margin-top:8px;background:var(--panel);border:1px solid var(--gold-deep);color:var(--gold);border-radius:9px;padding:10px;font-family:inherit;font-size:14px;cursor:pointer}
+  .modal .done:hover{background:rgba(240,194,75,.1)}
+  .suffix{position:relative}
+  .suffix input{padding-right:34px}
+  .suffix .u{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:12px;font-family:"JetBrains Mono",monospace;pointer-events:none}
+
+  .foot{color:var(--mute);font-size:11px;text-align:center;margin-top:26px;line-height:1.7;max-width:680px;margin-left:auto;margin-right:auto}
+  .foot b{color:var(--parch-dim);font-weight:500}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <div class="seal">₭</div>
+      <div>
+        <h1>Le Comptoir</h1>
+        <div class="sub">Aide-décision achat-revente · HDV <b>Mikhal</b></div>
+      </div>
+    </div>
+    <button class="gear" id="openSettings">⚙ Réglages</button>
+  </header>
+
+  <div class="cols">
+    <!-- EVALUATOR -->
+    <section class="card">
+      <p class="eyebrow"><span class="n">01</span>Évaluer une affaire</p>
+
+      <label class="f">
+        <span class="lab"><span>Objet</span><span class="hint">repéré en HDV / alerte</span></span>
+        <input type="text" id="name" placeholder="ex. Frostiz, Bois de Frêne…">
+      </label>
+
+      <div class="modeseg" id="mode">
+        <button data-m="revente" class="on">↻ Revente HDV</button>
+        <button data-m="brisage">✦ Brisage (runes)</button>
+      </div>
+
+      <div class="brisnote" id="brisnote">
+        Récupère la valeur des runes sur <a href="https://dofocus.fr/" target="_blank" rel="noopener">DoFocus</a> : il calcule les runes produites et leur valeur au prix actuel de ton serveur. Reporte le total <b>par item</b> dans « Valeur de brisage ».
+      </div>
+
+      <button class="lot-toggle" id="lotToggle">▸ Aide lots x1 / x10 / x100</button>
+      <div class="lot" id="lotBox">
+        <div class="row3">
+          <div><div class="mini">Prix lot x1</div><input type="number" id="l1" min="0" placeholder="0"></div>
+          <div><div class="mini">Prix lot x10</div><input type="number" id="l10" min="0" placeholder="0"></div>
+          <div><div class="mini">Prix lot x100</div><input type="number" id="l100" min="0" placeholder="0"></div>
+        </div>
+        <div class="lot-out" id="lotOut">Saisis les prix affichés : je te dis le lot le moins cher à l'unité (achat) et le plus cher (revente).</div>
+      </div>
+
+      <div class="row2">
+        <label class="f">
+          <span class="lab"><span>Prix d'achat / unité</span></span>
+          <input type="number" id="buy" min="0" placeholder="0">
+        </label>
+        <label class="f">
+          <span class="lab"><span id="sellLab">Prix de revente / unité</span></span>
+          <input type="number" id="sell" min="0" placeholder="0">
+        </label>
+      </div>
+
+      <label class="f">
+        <span class="lab"><span>Quantité</span><span class="hint">nombre d'unités flippées</span></span>
+        <input type="number" id="qty" min="1" value="1">
+      </label>
+
+      <label class="f">
+        <span class="lab"><span>Délai de vente estimé</span><span class="hint">vitesse d'écoulement</span></span>
+        <div class="seg" id="seg">
+          <button data-d="0.5">Très rapide<small>≈ ½ j</small></button>
+          <button data-d="1.5" class="on">Rapide<small>≈ 1-2 j</small></button>
+          <button data-d="4">Moyen<small>≈ 3-5 j</small></button>
+          <button data-d="10">Lent<small>≈ 1-2 sem</small></button>
+        </div>
+      </label>
+
+      <div class="verdict">
+        <div class="stamp">
+          <div class="badge idle" id="badge"><div class="v">En attente</div></div>
+          <div class="kpis">
+            <div class="kpi"><div class="k">Marge nette</div><div class="val" id="kMarge">—</div></div>
+            <div class="kpi"><div class="k">ROI</div><div class="val" id="kRoi">—</div></div>
+            <div class="kpi"><div class="k">ROI / jour</div><div class="val" id="kRoiJ">—</div></div>
+            <div class="kpi"><div class="k">Mise totale</div><div class="val" id="kMise">—</div></div>
+          </div>
+        </div>
+        <button class="add" id="addBtn" disabled>Ajouter au carnet</button>
+      </div>
+    </section>
+
+    <!-- CARNET -->
+    <section class="card">
+      <p class="eyebrow"><span class="n">02</span>Capacité du jour</p>
+      <div class="cap-in">
+        <div class="suffix" style="flex:1">
+          <input type="number" id="capital" min="0" placeholder="Capital disponible">
+          <span class="u">k</span>
+        </div>
+      </div>
+      <div class="cap-grid">
+        <div class="b"><div class="k">Affaires retenues</div><div class="v" id="cN">0</div></div>
+        <div class="b"><div class="k">Capital engagé</div><div class="v gold" id="cEng">0</div></div>
+        <div class="b"><div class="k">Profit projeté</div><div class="v em" id="cProf">0</div></div>
+      </div>
+
+      <p class="eyebrow" style="margin-top:24px"><span class="n">03</span>Le carnet
+        <button class="clear" id="clearAll" style="float:right">tout effacer</button>
+      </p>
+      <div id="carnetWrap">
+        <div class="empty">Ton carnet est vide.<br>Évalue une affaire et ajoute-la ici — il les classe par ROI/jour pour prioriser tes kamas.</div>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">
+    Les kamas de taxe sont détruits <b>dès la mise en vente</b>, même sans vente — ne relance pas un objet à perte. Et méfie-toi du <b>prix moyen affiché en jeu</b> : il est remis à zéro chaque nuit et facilement manipulé. Vérifie toujours le prix réel en HDV.
+  </p>
+</div>
+
+<!-- SETTINGS -->
+<div class="scrim" id="scrim">
+  <div class="modal">
+    <h2>Réglages</h2>
+    <p class="note">Tes seuils de décision. Le verdict FONCER / CORRECT / ÉVITER en découle.</p>
+    <label class="f"><span class="lab"><span>Taxe HDV</span><span class="hint">2 % en HDV standard</span></span>
+      <div class="suffix"><input type="number" id="sTax" min="0" step="0.1"><span class="u">%</span></div></label>
+    <label class="f"><span class="lab"><span>ROI minimum</span><span class="hint">en-dessous → ÉVITER</span></span>
+      <div class="suffix"><input type="number" id="sRoi" min="0"><span class="u">%</span></div></label>
+    <label class="f"><span class="lab"><span>Marge nette minimum</span><span class="hint">flip trop petit = ÉVITER</span></span>
+      <div class="suffix"><input type="number" id="sMarge" min="0"><span class="u">k</span></div></label>
+    <label class="f"><span class="lab"><span>Seuil FONCER</span><span class="hint">ROI/jour au-delà → FONCER</span></span>
+      <div class="suffix"><input type="number" id="sFoncer" min="0" step="0.1"><span class="u">%/j</span></div></label>
+    <button class="done" id="closeSettings">Enregistrer</button>
+  </div>
+</div>
+
+<script>
+const S = {
+  settings:{tax:2, roiMin:8, margeMin:5000, foncer:8},
+  carnet:[], capital:0, days:1.5
+};
+let mode='revente';
+const fmt = n => new Intl.NumberFormat('fr-FR').format(Math.round(n));
+const fmtSign = n => (n>0?'+':'') + fmt(n);
+const $ = id => document.getElementById(id);
+
+/* ---------- persistence (localStorage) ---------- */
+function load(){
+  try{ const s=localStorage.getItem('comptoir.settings'); if(s) S.settings={...S.settings,...JSON.parse(s)}; }catch(e){}
+  try{ const c=localStorage.getItem('comptoir.carnet'); if(c) S.carnet=JSON.parse(c); }catch(e){}
+  try{ const k=localStorage.getItem('comptoir.capital'); if(k) S.capital=JSON.parse(k); }catch(e){}
+  $('capital').value = S.capital || '';
+  applySettingsToInputs();
+  renderCarnet();
+}
+function saveSettings(){ try{ localStorage.setItem('comptoir.settings', JSON.stringify(S.settings)); }catch(e){} }
+function saveCarnet(){ try{ localStorage.setItem('comptoir.carnet', JSON.stringify(S.carnet)); }catch(e){} }
+function saveCapital(){ try{ localStorage.setItem('comptoir.capital', JSON.stringify(S.capital)); }catch(e){} }
+
+/* ---------- core compute ---------- */
+function compute(buy, sell, qty, days){
+  const cost = buy*qty;
+  const gross = sell*qty;
+  const tax = gross * (S.settings.tax/100);
+  const marge = gross - cost - tax;
+  const roi = cost>0 ? (marge/cost)*100 : 0;
+  const roiJ = days>0 ? roi/days : roi;
+  let verdict='eviter', why='ROI insuffisant';
+  if(cost<=0 || gross<=0){ verdict='idle'; why=''; }
+  else if(marge<=0){ verdict='eviter'; why='Opération à perte'; }
+  else if(marge < S.settings.margeMin){ verdict='eviter'; why='Marge trop faible'; }
+  else if(roi < S.settings.roiMin){ verdict='eviter'; why='ROI insuffisant'; }
+  else if(roiJ >= S.settings.foncer){ verdict='foncer'; why='Rentable et rapide'; }
+  else { verdict='correct'; why='Rentable mais lent'; }
+  return {cost,gross,tax,marge,roi,roiJ,verdict,why};
+}
+
+/* ---------- evaluator UI ---------- */
+function readForm(){
+  return {
+    name: $('name').value.trim(),
+    buy: +$('buy').value||0,
+    sell: +$('sell').value||0,
+    qty: Math.max(1,+$('qty').value||0),
+    days: S.days,
+    exit: mode
+  };
+}
+function renderEvaluator(){
+  const f = readForm();
+  const c = compute(f.buy,f.sell,f.qty,f.days);
+  const badge = $('badge');
+  const labels = {foncer:'FONCER',correct:'CORRECT',eviter:'ÉVITER',idle:'En attente'};
+  badge.className = 'badge '+c.verdict;
+  badge.innerHTML = c.verdict==='idle'
+    ? '<div class="v">En attente</div>'
+    : `<div class="v">${labels[c.verdict]}</div><div class="why">${c.why}</div>`;
+  const set=(id,val,cls)=>{const el=$(id);el.className='val'+(cls?' '+cls:'');el.innerHTML=val;};
+  if(c.verdict==='idle'){
+    ['kMarge','kRoi','kRoiJ','kMise'].forEach(i=>set(i,'—'));
+  } else {
+    set('kMarge', fmtSign(c.marge)+' <small>k</small>', c.marge>0?'pos':'neg');
+    set('kRoi', (c.roi>0?'+':'')+c.roi.toFixed(1)+' <small>%</small>', c.roi>0?'pos':'neg');
+    set('kRoiJ', (c.roiJ>0?'+':'')+c.roiJ.toFixed(1)+' <small>%/j</small>', c.roiJ>0?'pos':'neg');
+    set('kMise', fmt(c.cost)+' <small>k</small>');
+  }
+  $('addBtn').disabled = (c.verdict==='idle');
+}
+
+/* ---------- lot helper ---------- */
+function renderLot(){
+  const u=[{n:'x1',s:1,p:+$('l1').value||0},{n:'x10',s:10,p:+$('l10').value||0},{n:'x100',s:100,p:+$('l100').value||0}]
+    .filter(o=>o.p>0).map(o=>({...o,unit:o.p/o.s}));
+  const out=$('lotOut');
+  if(u.length<1){ out.textContent="Saisis les prix affichés : je te dis le lot le moins cher à l'unité (achat) et le plus cher (revente)."; return; }
+  const cheap=u.reduce((a,b)=>b.unit<a.unit?b:a);
+  const dear=u.reduce((a,b)=>b.unit>a.unit?b:a);
+  out.innerHTML = `Acheter via <b>${cheap.n}</b> → ${fmt(cheap.unit)} k/u`
+    + (u.length>1?` · revendre via <span class="sell">${dear.n}</span> → ${fmt(dear.unit)} k/u`:'')
+    + ` <button id="useLot" style="background:none;border:none;color:var(--gold);cursor:pointer;font:inherit;text-decoration:underline">utiliser pour l'achat</button>`;
+  $('useLot').onclick=()=>{ $('buy').value=Math.round(cheap.unit); renderEvaluator(); };
+}
+
+/* ---------- carnet + capital ---------- */
+function renderCarnet(){
+  const wrap=$('carnetWrap');
+  if(!S.carnet.length){
+    wrap.innerHTML='<div class="empty">Ton carnet est vide.<br>Évalue une affaire et ajoute-la ici — il les classe par ROI/jour pour prioriser tes kamas.</div>';
+    $('cN').textContent='0';$('cEng').textContent='0';$('cProf').textContent='0';return;
+  }
+  const rows = S.carnet.map(o=>({...o, c:compute(o.buy,o.sell,o.qty,o.days)}))
+    .sort((a,b)=> b.c.roiJ - a.c.roiJ);
+
+  // greedy capital allocation over non-ÉVITER, best ROI/jour first
+  let budget=S.capital||0, eng=0, prof=0, n=0;
+  const pickable=rows.filter(r=>r.c.verdict!=='eviter');
+  const pickedIds=new Set();
+  for(const r of pickable){
+    if(budget>0){
+      if(r.c.cost<=budget){ budget-=r.c.cost; eng+=r.c.cost; prof+=r.c.marge; n++; pickedIds.add(r.id); }
+    }
+  }
+  $('cN').textContent=n;
+  $('cEng').textContent=fmt(eng);
+  $('cProf').textContent=fmtSign(prof);
+
+  wrap.innerHTML='<ul class="carnet">'+rows.map(r=>{
+    const picked = pickedIds.has(r.id);
+    const out = (S.capital>0 && r.c.verdict!=='eviter' && !picked);
+    return `<li class="item ${r.c.verdict} ${out?'budget-out':''}">
+      <div class="name">
+        <div class="t">${(r.exit==='brisage'?'✦ ':'↻ ')+(r.name||'Objet sans nom')}</div>
+        <div class="d">${fmt(r.buy)}→${fmt(r.sell)} k · x${r.qty} · ${r.days}j</div>
+      </div>
+      <div class="fig">
+        <div class="m ${r.c.marge>0?'pos':'neg'}">${fmtSign(r.c.marge)} k</div>
+        <div class="r">${r.c.roi.toFixed(0)}% · ${r.c.roiJ.toFixed(1)}%/j</div>
+        ${picked?'<div class="picked">● retenu</div>':''}
+      </div>
+      <button class="x" data-del="${r.id}" title="Retirer">×</button>
+    </li>`;
+  }).join('')+'</ul>';
+  wrap.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    S.carnet=S.carnet.filter(o=>o.id!=b.dataset.del); saveCarnet(); renderCarnet();
+  });
+}
+
+/* ---------- settings ---------- */
+function applySettingsToInputs(){
+  $('sTax').value=S.settings.tax; $('sRoi').value=S.settings.roiMin;
+  $('sMarge').value=S.settings.margeMin; $('sFoncer').value=S.settings.foncer;
+}
+function pullSettings(){
+  S.settings.tax=+$('sTax').value||0;
+  S.settings.roiMin=+$('sRoi').value||0;
+  S.settings.margeMin=+$('sMarge').value||0;
+  S.settings.foncer=+$('sFoncer').value||0;
+}
+
+/* ---------- wiring ---------- */
+['name','buy','sell','qty'].forEach(id=>$(id).addEventListener('input',renderEvaluator));
+['l1','l10','l100'].forEach(id=>$(id).addEventListener('input',renderLot));
+$('lotToggle').onclick=()=>{ const b=$('lotBox'),t=$('lotToggle');
+  b.classList.toggle('open'); t.textContent=(b.classList.contains('open')?'▾':'▸')+' Aide lots x1 / x10 / x100'; };
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); S.days=+b.dataset.d; renderEvaluator();
+});
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+  $('sellLab').textContent = (m==='brisage') ? 'Valeur de brisage / item' : 'Prix de revente / unité';
+  $('brisnote').classList.toggle('open', m==='brisage');
+  renderEvaluator();
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('addBtn').onclick=()=>{
+  const f=readForm(); const c=compute(f.buy,f.sell,f.qty,f.days);
+  if(c.verdict==='idle')return;
+  S.carnet.push({id:Date.now()+''+Math.floor(Math.random()*99),...f});
+  saveCarnet(); renderCarnet();
+  // reset light fields, keep velocity & settings
+  $('name').value='';$('buy').value='';$('sell').value='';$('qty').value='1';
+  $('l1').value='';$('l10').value='';$('l100').value='';renderLot();renderEvaluator();
+};
+$('clearAll').onclick=()=>{ if(S.carnet.length && confirm('Vider tout le carnet ?')){ S.carnet=[];saveCarnet();renderCarnet(); } };
+$('capital').addEventListener('input',()=>{ S.capital=+$('capital').value||0; saveCapital(); renderCarnet(); });
+$('openSettings').onclick=()=>$('scrim').classList.add('open');
+$('closeSettings').onclick=()=>{ pullSettings(); saveSettings(); $('scrim').classList.remove('open'); renderEvaluator(); renderCarnet(); };
+$('scrim').onclick=e=>{ if(e.target===$('scrim')){ pullSettings(); saveSettings(); $('scrim').classList.remove('open'); renderEvaluator(); renderCarnet(); } };
+
+load();
+renderEvaluator();
+</script>
